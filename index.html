@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Fátima ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at center, #1a0000, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* TARJETA */
+.card {
+    width: 90%;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255, 0, 80, 0.1);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 30px rgba(255, 0, 80, 0.6);
+    text-align: center;
+    color: white;
+    animation: float 4s ease-in-out infinite;
+}
+
+/* ANIMACIÓN SUAVE */
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+h1 {
+    font-size: 22px;
+    color: #ff4d6d;
+    text-shadow: 0 0 15px #ff4d6d;
+}
+
+p {
+    opacity: 0;
+    font-size: 16px;
+    margin: 8px 0;
+    transition: opacity 1.2s ease;
+}
+
+.visible {
+    opacity: 1;
+}
+
+/* BOTÓN */
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 15px;
+    background: #ff004c;
+    color: white;
+    font-size: 16px;
+    box-shadow: 0 0 15px #ff004c;
+}
+
+/* CORAZONES */
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    animation: rise 5s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+    50% { opacity: 1; }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+    <source src="https://files.catbox.moe/fkd618.m4a" type="audio/mp4">
+</audio>
+
+<div class="card">
+    <h1>❤️ Para Fátima</h1>
+
+    <p id="t1">No es que me tengas, Fátima…</p>
+    <p id="t2">es que contigo me dejo llevar.</p>
+
+    <p id="t3">No es que mandes…</p>
+    <p id="t4">es que me gusta obedecerte.</p>
+
+    <button onclick="iniciar()">Presiona aquí</button>
+
+    <p id="t5">Estoy a tus órdenes, Fátima…</p>
+    <p id="t6">pero no por obligación…</p>
+
+    <p id="t7">sino porque cuando se trata de ti,</p>
+    <p id="t8">me gusta perder el control</p>
+    <p id="t9">y dejar que seas tú quien decida ❤️</p>
+</div>
+
+<script>
+function mostrar(id, tiempo) {
+    setTimeout(() => {
+        document.getElementById(id).classList.add("visible");
+    }, tiempo);
+}
+
+function iniciar() {
+    let audio = document.getElementById("musica");
+    audio.currentTime = 42;
+    audio.play();
+
+    let delay = 0;
+    const intervalo = 1000;
+
+    ["t1","t2","t3","t4","t5","t6","t7","t8","t9"].forEach((id) => {
+        mostrar(id, delay);
+        delay += intervalo;
+    });
+}
+
+// corazones optimizados (menos lag en celular)
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 15 + 10) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}, 500);
+</script>
+
+</body>
+</html>
